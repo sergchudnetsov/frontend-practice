@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: #f3f6f7;
+  color: #233739;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 48rem);
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.scene {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #b5cfd0;
+  border-radius: 1.5rem;
+  background: linear-gradient(#b8dadd, #e1efea);
+  box-shadow: 0 1rem 2rem #23373914;
+}
+
+.sun {
+  position: absolute;
+  top: 14%;
+  right: 15%;
+  width: clamp(2.5rem, 11%, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f9db83;
+}
+
+.cloud {
+  position: absolute;
+  top: 24%;
+  left: 13%;
+  width: 15%;
+  height: 5%;
+  border-radius: 999px;
+  background: #f6f9f1;
+}
+
+.cloud::before {
+  content: "";
+  position: absolute;
+  bottom: 30%;
+  left: 23%;
+  width: 52%;
+  aspect-ratio: 1.5;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: #a4c391;
+  border-top: 3px solid #b8d2a4;
+}
+
+.house {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  width: min(62%, 17.5rem);
+  aspect-ratio: 1.12;
+  transform: translateX(-50%);
+}
+
+.chimney {
+  position: absolute;
+  top: 7%;
+  right: 15%;
+  width: 12%;
+  height: 32%;
+  background: #8d5c51;
+  box-shadow: inset -0.3rem 0 #74483f;
+}
+
+.roof {
+  position: absolute;
+  top: 0;
+  left: -6%;
+  width: 112%;
+  height: 44%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #ab493e 50%, #903c37 50%);
+}
+
+.wall {
+  position: absolute;
+  inset: auto 0 0;
+  height: 57%;
+  background: #eab778;
+  box-shadow: inset 0 0.35rem #d39a61, inset -0.5rem 0 #dda76b;
+}
+
+.window {
+  position: absolute;
+  top: 21%;
+  left: 16%;
+  width: 26%;
+  aspect-ratio: 1;
+  border: clamp(3px, 0.7vw, 6px) solid #fff3d4;
+  border-radius: 50%;
+  background:
+    linear-gradient(#fff3d4, #fff3d4) center / 100% 2px no-repeat,
+    linear-gradient(#fff3d4, #fff3d4) center / 2px 100% no-repeat,
+    #528c9b;
+}
+
+.door {
+  position: absolute;
+  right: 16%;
+  bottom: 0;
+  width: 25%;
+  height: 69%;
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: #376864;
+  box-shadow: inset -0.3rem 0 #2c5653;
+}
+
+.door::after {
+  content: "";
+  position: absolute;
+  top: 54%;
+  right: 19%;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f9db83;
+}
+
+@media (max-width: 34rem) {
+  .scene {
+    aspect-ratio: 5 / 4;
+  }
+
+  .sun {
+    top: 10%;
+    right: 9%;
+  }
+}
